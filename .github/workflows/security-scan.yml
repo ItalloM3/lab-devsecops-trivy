@@ -17,7 +17,7 @@ jobs:
 
       # 2. Executa o Trivy no sistema de arquivos (fs) do projeto
       - name: Executar Trivy (SCA)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'fs'
           scan-ref: '.'
