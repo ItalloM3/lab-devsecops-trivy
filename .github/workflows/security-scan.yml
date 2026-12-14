@@ -1,0 +1,28 @@
+name: DevSecOps - Scan com Trivy
+
+# Quando a esteira será disparada: a cada push na branch main
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  trivy-fs-scan:
+    name: Varredura de Dependências
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baixa o código do repositório para o servidor temporário do GitHub
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      # 2. Executa o Trivy no sistema de arquivos (fs) do projeto
+      - name: Executar Trivy (SCA)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'table'
+          # Faz a esteira falhar (exit-code 1) se encontrar falhas críticas ou altas
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'
